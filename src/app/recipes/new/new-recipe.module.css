@@ -1,0 +1,328 @@
+.content {
+  padding-top: 12px;
+  padding-bottom: 40px;
+  gap: 18px;
+}
+
+.header {
+  padding: 6px 6px 2px;
+}
+
+.title {
+  margin: 10 0 0 0;
+  font-size: 30px;
+  letter-spacing: 0.6px;
+  color: #444;
+  font-weight: 700;
+}
+
+.form {
+  width: 100%;
+}
+
+.formLayout {
+  display: grid;
+  grid-template-columns: minmax(280px, 320px) 1fr;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.uploadColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 280px;
+}
+
+.uploadCard {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: #d9d9d9;
+  border-radius: 15px;
+  border: 1.5px dashed #c7c7c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  color: #444;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uploadCard:hover {
+  background: #d1d1d1;
+  border-color: #76c6ee;
+  box-shadow: 0 0 0 3px rgba(118, 198, 238, 0.12);
+}
+
+.uploadCardActive {
+  background: #d4edf9;
+  border-color: #76c6ee;
+  box-shadow: 0 0 0 3px rgba(118, 198, 238, 0.18);
+}
+
+.previewWrapper {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.previewImage {
+  object-fit: cover;
+}
+
+.uploadHint {
+  max-width: 220px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.submitButton {
+  margin-top: 6px;
+  height: 52px;
+  border-radius: 15px;
+  border: none;
+  background: #d9d9d9;
+  color: #444;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.12s ease, color 0.2s ease;
+}
+
+.submitButton:hover {
+  background: #7cb15e;
+  color: #ffffff;
+}
+
+.submitButton:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.status {
+  margin: 0;
+  font-size: 14px;
+  color: #1e0a0a;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.errorText {
+  color: #1e0a0a;
+  background: rgba(255, 131, 131, 0.1);
+  border: 1px solid rgba(255, 57, 57, 0.44);
+}
+
+.successText {
+  color: #0e1e0a;
+  background: rgba(174, 255, 131, 0.1);
+  border: 1px solid rgba(90, 255, 49, 0.548);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  position: relative;
+}
+
+.label {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  background: #e8e8e8;
+  color: #444;
+  padding: 0 6px;
+  font-size: 17px;
+  letter-spacing: 0.4px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1.5px solid #d9d9d9;
+  border-radius: 15px;
+  background: #e8e8e8;
+  color: #444;
+  font-size: 16px;
+  padding: 15px 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.areaScrollable::-webkit-scrollbar {
+  width: 4px;
+}
+
+.areaScrollable::-webkit-scrollbar-thumb {
+  background: rgba(49, 69, 113, 0.2);
+  border-radius: 15px;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Скрывает стандартный внешний вид */
+    margin: 0;
+}
+
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #76c6ee;
+  box-shadow: 0 0 0 2px rgba(118, 198, 238, 0.2);
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.inputError {
+  border-color: #c93636 !important;
+  box-shadow: 0 0 0 2px rgba(201, 54, 54, 0.14);
+}
+
+.fieldError {
+  margin: 6px 4px 0;
+  color: #c93636;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionLabel {
+  margin: 0 0 2px;
+  color: #555;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.ingredientsCard {
+  border: 1.5px solid #d9d9d9;
+  border-radius: 15px;
+  background: #e8e8e8;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ingredientRow {
+  display: grid;
+  grid-template-columns: 1.2fr 0.65fr 0.65fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.select,
+.inputSmall {
+  width: 100%;
+  border: 1.5px solid #d9d9d9;
+  border-radius: 12px;
+  background: #e8e8e8;
+  color: #444;
+  font-size: 15px;
+  padding: 12px 14px;
+}
+
+.inputSmall:focus,
+.select:focus {
+  outline: none;
+  border-color: #76c6ee;
+  box-shadow: 0 0 0 2px rgba(118, 198, 238, 0.15);
+}
+
+.removeButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: #d9d9d9;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.removeButton:hover {
+  background: #f2d7d7;
+  transform: scale(1.05);
+}
+
+.addIngredient {
+  align-self: flex-start;
+  border: 1px dashed #c7c7c7;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #f2f2f2;
+  color: #444;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.addIngredient:hover {
+  background: #ffffff;
+  border-color: #76c6ee;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.emptyHint {
+  color: #7a7a7a;
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .formLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .uploadColumn {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 24px 20px 36px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .uploadCard {
+    height: 320px;
+  }
+}

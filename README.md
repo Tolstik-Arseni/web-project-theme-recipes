@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Recipe Hub Backend
 
-## Getting Started
+Модульная система для обмена рецептами: PostgreSQL + Prisma на уровне данных и Express.js в роли основного API. Next.js остаётся в проекте только как набор заглушек, чтобы позже собрать новый интерфейс — весь текущий фронтенд и дизайн удалены.
 
-First, run the development server:
+## Стек
+- Node.js 20+, Express 5, Helmet, CORS, Cookie Parser.
+- Prisma ORM + PostgreSQL.
+- JWT-аутентификация (собственная реализация HS256).
+- Next.js 16 (только статические страницы-заглушки).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Структура
+```
+├─ prisma/                # схема и миграции БД
+├─ src/
+│  ├─ app/                # пустые Next.js страницы с подсказками
+│  ├─ modules/            # доменные модули (auth, recipes, moderation и т.д.)
+│  └─ server/             # Express-приложение, middleware, роуты
+└─ docs/algorithms.md     # два обязательных алгоритма бизнес-процессов
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Переменные окружения (`.env`)
+| Переменная       | Описание                                              | Пример                               |
+|------------------|--------------------------------------------------------|---------------------------------------|
+| `DATABASE_URL`   | Строка подключения PostgreSQL                          | `postgresql://user:pass@localhost/db` |
+| `JWT_SECRET`     | Секрет для подписания токенов                          | `super-secret`                        |
+| `JWT_EXPIRES_IN` | Срок жизни токена                                      | `7d`                                  |
+| `PORT`           | Порт Express-сервера                                   | `4000`                                |
+| `CORS_ORIGINS`   | Разрешённые Origin (через запятую)                     | `http://localhost:3000`               |
+| `SESSION_COOKIE_NAME` | (опционально) имя cookie с JWT                     | `recipe-hub-session`                  |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Установка и запуск
+1. Установить зависимости: `npm install` (при необходимости `pnpm install`).
+2. Сгенерировать Prisma Client: `npx prisma generate` (или `npx prisma migrate dev`).
+3. Заполнить `.env` по таблице выше.
+4. Запуск API в dev-режиме: `npm run dev:server` (Express + Live Reload).
+5. Сборка и проверка: `npm run build:server` → создаёт `dist/` и прогоняет `tsc-alias`.
+6. (Опционально) запустить Next-заглушки командой `npm run dev` — страницы лишь информируют о готовом API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Важные эндпоинты
+- **Аутентификация**: `POST /v1/auth/register`, `POST /v1/auth/login`, `POST /v1/auth/logout`.
+- **Рецепты**: `GET /v1/recipes` (поиск + фильтры + сортировки `recent|popular|time-asc|time-desc`), `GET /v1/recipes/:id`, `POST /v1/recipes`, `PATCH /v1/recipes/:id`, `DELETE /v1/recipes/:id`.
+- **Избранное**: `POST /v1/recipes/:id/favorite`, `DELETE /v1/recipes/:id/favorite`, `GET /v1/profile/favorites`.
+- **Профиль**: `GET /v1/profile`, `PATCH /v1/profile`, `GET /v1/profile/recipes`.
+- **Справочники**: `GET /v1/directories/categories|tags|ingredients`.
+- **Администрирование** (JWT администратора): `GET /v1/admin/users`, `PATCH /v1/admin/users/:id/role`, CRUD по категориям/ингредиентам/тегам, модерация через `GET/POST /v1/admin/verifications`.
 
-## Learn More
+Все защищённые маршруты требуют заголовок `Authorization: Bearer <token>` или cookie `recipe-hub-session`. Пользовательские операции проверяют авторство на уровне Express до обращения к хранилищу.
 
-To learn more about Next.js, take a look at the following resources:
+## Фильтрация и сортировки рецептов
+Параметры запроса `GET /v1/recipes`:
+- `search` — подстрочный поиск по названию.
+- `category`, `tag`, `ingredient` — можно передавать в виде `?tag=a&tag=b` или `?tag=a,b`.
+- `authorId` — вывод собственных рецептов (включая статусы `PENDING/REJECTED`).
+- `sort` — `recent` (по умолчанию), `popular`, `time-asc`, `time-desc`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Алгоритмы
+Подробные пошаговые сценарии создания рецепта и его верификации описаны в [docs/algorithms.md](docs/algorithms.md). Они соответствуют требованиям из курсового задания и опираются на реальные REST-маршруты.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Работа с фронтендом
+Все визуальные компоненты удалены. В `src/app` лежат только простые страницы, подсказывающие, какие API готовы и что шаблон ждёт реализации интерфейса. Это позволяет начать верстку позже, не ломая бекенд.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
