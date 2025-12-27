@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+#vscode
+.vscode/
+
 # next.js
 /.next/
 /out/
@@ -41,4 +44,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/src/generated/prisma
+generated/prisma
