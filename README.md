@@ -6,7 +6,7 @@
 - Node.js 20+, Express 5, Helmet, CORS, Cookie Parser.
 - Prisma ORM + PostgreSQL.
 - JWT-аутентификация (собственная реализация HS256).
-- Next.js 16 (только статические страницы-заглушки).
+- Next.js 16 (webpack).
 
 ## Структура
 ```
@@ -15,7 +15,6 @@
 │  ├─ app/                # пустые Next.js страницы с подсказками
 │  ├─ modules/            # доменные модули (auth, recipes, moderation и т.д.)
 │  └─ server/             # Express-приложение, middleware, роуты
-└─ docs/algorithms.md     # два обязательных алгоритма бизнес-процессов
 ```
 
 ## Переменные окружения (`.env`)
@@ -26,7 +25,7 @@
 | `JWT_EXPIRES_IN` | Срок жизни токена                                      | `7d`                                  |
 | `PORT`           | Порт Express-сервера                                   | `4000`                                |
 | `CORS_ORIGINS`   | Разрешённые Origin (через запятую)                     | `http://localhost:3000`               |
-| `SESSION_COOKIE_NAME` | (опционально) имя cookie с JWT                     | `recipe-hub-session`                  |
+| `SESSION_COOKIE_NAME` | имя cookie с JWT                                  | `recipe-hub-session`                  |
 
 ## Установка и запуск
 1. Установить зависимости: `npm install` (при необходимости `pnpm install`).
@@ -52,10 +51,3 @@
 - `category`, `tag`, `ingredient` — можно передавать в виде `?tag=a&tag=b` или `?tag=a,b`.
 - `authorId` — вывод собственных рецептов (включая статусы `PENDING/REJECTED`).
 - `sort` — `recent` (по умолчанию), `popular`, `time-asc`, `time-desc`.
-
-## Алгоритмы
-Подробные пошаговые сценарии создания рецепта и его верификации описаны в [docs/algorithms.md](docs/algorithms.md). Они соответствуют требованиям из курсового задания и опираются на реальные REST-маршруты.
-
-## Работа с фронтендом
-Все визуальные компоненты удалены. В `src/app` лежат только простые страницы, подсказывающие, какие API готовы и что шаблон ждёт реализации интерфейса. Это позволяет начать верстку позже, не ломая бекенд.
-
