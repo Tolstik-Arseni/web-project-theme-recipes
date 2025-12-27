@@ -148,3 +148,16 @@ export function ArrowIcon({ className, size = 28 }: IconProps) {
     />
   );
 }
+
+export function NotFoundIcon({ className, size = 500 }: IconProps) {
+  return (
+    <Image
+      src="/for-not-found.svg"
+      alt="not-found-image"
+      width={size}
+      height={size - 6}
+      // fill={true} // изображение заполнит родительский контейнер
+      priority={false}
+    />
+  );
+}
